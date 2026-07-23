@@ -276,14 +276,20 @@ body::before {
 
 .scores { display: grid; gap: 10px; }
 
+/*
+  A chip footprint, not a bubble: square edges and a full trace outline, with the
+  side's colour pulled off the rim and into a solder-pad LED by the name. The rim
+  no longer bends into an open paren, and the identity signal still carries twice
+  over — the pad and the pips both burn in --accent.
+*/
 .score {
   border: 1px solid var(--edge);
-  border-radius: 10px;
+  border-radius: 2px;
   padding: 11px 13px;
   background: linear-gradient(var(--panel), #070d17);
 }
-.score[data-side='you'] { border-left: 2px solid var(--you); }
-.score[data-side='cpu'] { border-left: 2px solid var(--cpu); }
+.score[data-side='you'] { --accent: var(--you); }
+.score[data-side='cpu'] { --accent: var(--cpu); }
 
 .score-head {
   display: flex;
@@ -297,6 +303,17 @@ body::before {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--dim);
+}
+.who::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  vertical-align: middle;
 }
 .tier-name { color: var(--cpu); font-weight: 600; font-style: normal; }
 
